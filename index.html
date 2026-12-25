@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>유강렬 | 프론트엔드 포트폴리오</title>
+  <meta name="description" content="프론트엔드 개발을 공부하는 유강렬의 포트폴리오. 순수 HTML, CSS, JavaScript로 만들었습니다.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- defer: HTML 해석이 끝난 뒤, 적힌 순서대로 실행된다 -->
+  <script src="js/config.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a class="nav-logo" href="#hero">유강렬</a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#skills">기술</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#contact">문의</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="다크 모드로 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+        </button>
+        <button class="icon-button hamburger" id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="hero-greeting">안녕하세요, 프론트엔드를 공부하는</p>
+          <h1 class="hero-name" id="hero-title">유강렬</h1>
+          <p class="hero-lead">이름은 강렬하게, 코드는 또렷하게.<br>화면이 왜 바뀌는지 설명할 수 있는 개발자가 되려고 합니다.</p>
+          <div class="hero-buttons">
+            <a class="button button-invert" href="#projects">프로젝트 보기</a>
+            <a class="button button-outline" href="#contact">문의하기</a>
+          </div>
+        </div>
+
+        <aside class="state-panel" aria-labelledby="state-title">
+          <h2 class="state-title" id="state-title">지금 이 페이지의 상태</h2>
+          <dl class="state-list">
+            <div class="state-row"><dt>theme</dt><dd data-state-view="theme">-</dd></div>
+            <div class="state-row"><dt>menu</dt><dd data-state-view="menu">-</dd></div>
+            <div class="state-row"><dt>nav</dt><dd data-state-view="nav">-</dd></div>
+            <div class="state-row"><dt>projects</dt><dd data-state-view="projects">-</dd></div>
+            <div class="state-row"><dt>form</dt><dd data-state-view="form">-</dd></div>
+          </dl>
+          <p class="state-hint">오른쪽 위 테마 버튼을 누르거나 스크롤해 보세요. 이벤트가 상태를 바꾸고, 상태가 화면을 바꿉니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <img class="about-image reveal" src="images/profile.svg" width="400" height="480" alt="유강렬의 초성 ㅇ, ㄱ, ㄹ을 도형으로 그린 프로필 이미지">
+        <div class="about-copy reveal">
+          <h2 class="section-title" id="about-title">원리부터 익히는 중입니다</h2>
+          <p>프론트엔드 개발을 공부하고 있는 유강렬입니다. 프레임워크를 배우기 전에 브라우저가 실제로 하는 일을 먼저 이해하고 싶어서, 이 사이트를 라이브러리 없이 처음부터 만들었습니다.</p>
+          <p>버튼을 누르면 어떤 이벤트가 생기고, 어떤 상태가 바뀌고, 화면의 어느 부분이 다시 그려지는지 말로 설명할 수 있는 것을 기준으로 삼았습니다.</p>
+          <p>다음 목표는 여기서 직접 만든 흐름을 React의 컴포넌트와 상태로 옮겨 보는 것입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section-title reveal" id="skills-title">이 사이트에 쓴 기술</h2>
+        <ul class="skill-list">
+          <li class="skill reveal"><h3>HTML</h3><p>시맨틱 태그로 영역의 의미를 나누고, 라벨과 입력창을 연결했습니다.</p></li>
+          <li class="skill reveal"><h3>CSS</h3><p>모바일 화면부터 작성했습니다. 한 줄 정렬은 Flexbox, 카드 배치는 Grid로 처리합니다.</p></li>
+          <li class="skill reveal"><h3>JavaScript</h3><p>상태를 한곳에 모으고, 바뀐 상태에 해당하는 화면만 다시 그립니다.</p></li>
+          <li class="skill reveal"><h3>GitHub API</h3><p>저장소 목록을 비동기로 받아 로딩, 성공, 에러, 빈 상태로 나눠 보여줍니다.</p></li>
+          <li class="skill reveal"><h3>Git / GitHub</h3><p>코드를 버전별로 관리하고 GitHub Pages로 배포합니다.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="projects-head reveal">
+          <h2 class="section-title" id="projects-title">프로젝트</h2>
+          <p>GitHub에 공개한 저장소를 실시간으로 불러옵니다.</p>
+        </div>
+        <div class="filter-list" id="project-filters" role="group" aria-label="언어별로 프로젝트 거르기"></div>
+        <div id="project-status" aria-live="polite"></div>
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div class="reveal">
+          <h2 class="section-title" id="contact-title">문의</h2>
+          <p>이름, 이메일, 메시지를 모두 입력해 주세요.</p>
+          <p class="note">입력값 검사를 연습하는 데모 폼입니다. 입력한 내용은 전송되거나 저장되지 않습니다.</p>
+        </div>
+
+        <!-- novalidate: 브라우저 기본 말풍선 대신 직접 만든 에러 메시지를 쓴다 -->
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">이름</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">이메일</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error"></p>
+          </div>
+          <button class="button button-primary" type="submit">보내기</button>
+          <p class="form-success" id="form-success" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <p>&copy; 2026 유강렬</p>
+      <ul class="social-list">
+        <li><a href="https://github.com" data-github-link target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="맨 위로 이동">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <noscript><p class="noscript">프로젝트 목록과 문의 폼을 사용하려면 JavaScript를 켜 주세요.</p></noscript>
+</body>
+</html>
