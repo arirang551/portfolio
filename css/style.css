@@ -500,6 +500,7 @@ button, input, textarea {
 }
 
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -546,6 +547,20 @@ button, input, textarea {
   color: var(--color-accent-text);
   font-weight: 700;
   text-underline-offset: 0.25em;
+}
+
+/* "코드 보기" 링크의 클릭 영역을 카드 전체로 넓힌다 */
+.project-repo-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+/* "사이트 보기"는 넓어진 영역 위에 두어 따로 눌리게 한다 */
+.project-links a:not(.project-repo-link) {
+  position: relative;
+  z-index: 1;
 }
 
 .status-box {

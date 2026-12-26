@@ -63,7 +63,7 @@ const createCard = ({ name, description, language, stargazers_count: stars, upda
         <span>${updatedDate} 업데이트</span>
       </p>
       <p class="project-links">
-        <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name)} 코드 보기">코드 보기</a>
+        <a class="project-repo-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name)} 코드 보기">코드 보기</a>
         ${hasDemo ? `<a href="${escapeHtml(homepage)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name)} 사이트 보기">사이트 보기</a>` : ''}
       </p>
     </article>`;
